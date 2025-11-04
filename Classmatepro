@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu du carré rouge 🎯</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: white;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 100px);
+      overflow: hidden;
+    }
+
+    #square {
+      width: 50px;
+      height: 50px;
+      background-color: red;
+      position: absolute;
+      display: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #63b3ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Jeu du carré rouge 🎯</h1>
+  <p id="score">Score : 0</p>
+  <button id="startBtn">Commencer</button>
+
+  <div id="gameArea">
+    <div id="square"></div>
+  </div>
+
+  <script>
+    const square = document.getElementById("square");
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const startBtn = document.getElementById("startBtn");
+
+    let score = 0;
+    let playing = false;
+    let timer;
+
+    function randomPosition() {
+      const maxX = gameArea.clientWidth - 50;
+      const maxY = gameArea.clientHeight - 50;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      square.style.left = x + "px";
+      square.style.top = y + "px";
+    }
+
+    function showSquare() {
+      if (!playing) return;
+      randomPosition();
+      square.style.display = "block";
+      timer = setTimeout(() => {
+        square.style.display = "none";
+        gameOver();
+      }, 1000);
+    }
+
+    function gameOver() {
+      playing = false;
+      alert("💥 Perdu ! Ton score final : " + score);
+      score = 0;
+      scoreDisplay.textContent = "Score : 0";
+      startBtn.disabled = false;
+    }
+
+    square.addEventListener("click", () => {
+      clearTimeout(timer);
+      score++;
+      scoreDisplay.textContent = "Score : " + score;
+      showSquare();
+    });
+
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      scoreDisplay.textContent = "Score : 0";
+      playing = true;
+      startBtn.disabled = true;
+      showSquare();
+    });
+  </script>
+</body>
+</html>
